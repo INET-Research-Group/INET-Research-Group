@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications — INet Lab</title>
+<meta name="description" content="Journal and conference publications from the Intelligent Computer Networks Research Group.">
+<meta name="theme-color" content="#040917">
+<link rel="icon" href="assets/images/inet-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="publications">
+
+<div id="loading-screen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="loader-mark">INet</div></div>
+<div id="app-header"></div>
+
+<main>
+<section class="page-hero">
+  <canvas data-net aria-hidden="true"></canvas>
+  <div class="container page-hero-inner">
+    <div class="crumbs"><a href="index.html">Home</a> / <span>Publications</span></div>
+    <span class="eyebrow">Publications</span>
+    <h1 data-split><span data-pubcount>18</span> papers so far — journal and conference, searchable by <span class="grad">title, type, or year.</span></h1>
+    <p data-reveal style="--d:400ms">The group's publication record spans vehicular edge computing, resource allocation, acoustic anomaly detection, UAV computing, network digital twins, V2X perception, TinyML, and IoT semantics.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="pub-toolbar" data-reveal>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="pub-search" placeholder="Search publications by title, author, or venue…" aria-label="Search publications">
+      </div>
+      <select class="pub-select" id="filter-type" aria-label="Filter by type">
+        <option value="all">All types</option>
+        <option value="journal">Journal</option>
+        <option value="conference">Conference</option>
+      </select>
+      <select class="pub-select" id="filter-year" aria-label="Filter by year">
+        <option value="all">All years</option>
+      </select>
+    </div>
+    <p class="pub-count" id="pub-count" aria-live="polite"></p>
+
+    <div id="pub-results"></div>
+
+  </div>
+</section>
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/data/publications.js"></script>
+<script src="js/components/layout.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script>
+// Publication data lives in js/data/publications.js (window.PUBLICATIONS).
+document.addEventListener('layout:ready', function(){
+  const PUBS = window.PUBLICATIONS || [];
+  const resultsEl = document.getElementById('pub-results');
+  const countEl = document.getElementById('pub-count');
+  const searchEl = document.getElementById('pub-search');
+  const typeEl = document.getElementById('filter-type');
+  const yearEl = document.getElementById('filter-year');
+
+  const years = [...new Set(PUBS.map(p=>p.year))].sort((a,b)=>b-a);
+  years.forEach(y=>{
+    const opt = document.createElement('option');
+    opt.value = y; opt.textContent = y;
+    yearEl.appendChild(opt);
+  });
+
+  function flash(btn){
+    const old = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = old, 1600);
+  }
+
+  function render(){
+    const q = searchEl.value.trim().toLowerCase();
+    const type = typeEl.value;
+    const year = yearEl.value;
+    const filtered = PUBS.filter(p=>{
+      const matchesQ = !q || (p.title+' '+p.authors+' '+p.venue+' '+(p.track||'')).toLowerCase().includes(q);
+      const matchesType = type==='all' || p.type===type;
+      const matchesYear = year==='all' || String(p.year)===String(year);
+      return matchesQ && matchesType && matchesYear;
+    });
+    countEl.textContent = filtered.length === PUBS.length
+      ? `Showing all ${PUBS.length} publications`
+      : `Showing ${filtered.length} of ${PUBS.length} publications`;
+
+    if(filtered.length===0){
+      resultsEl.innerHTML = `
+        <div class="empty-state">
+          <div class="card-icon">◇</div>
+          <p class="t">${PUBS.length===0 ? 'No publications yet — check back soon' : 'No publications match your filters'}</p>
+          <p>${PUBS.length===0
+            ? 'Journal and conference papers will appear here as the group publishes its work.'
+            : 'Try a different search term or clear the filters.'}</p>
+        </div>`;
+      return;
+    }
+
+    // newest year first; inside a year the order of the data file is kept
+    const byYear = years.map(y => [y, filtered.filter(p => p.year === y)]).filter(g => g[1].length);
+    let n = 0;
+    resultsEl.innerHTML = byYear.map(([y, list]) => `
+      <div class="pub-year" data-reveal><b>${y}</b></div>
+      ${list.map(p => `
+      <div class="card pub-card card--line ${p.fresh ? 'fresh-pub' : ''}" data-reveal data-i="${filtered.indexOf(p)}" style="--d:${Math.min(n++,6)*60}ms">
+        <div>
+          <div class="pub-tags">
+            ${p.fresh ? '<span class="tag tag--hot">Newly accepted</span>' : ''}
+            <span class="tag">${p.type === 'journal' ? 'Journal' : 'Conference'}</span>
+            ${p.track ? `<span class="tag tag--warm">${p.track} track</span>` : ''}
+          </div>
+          <h3>${p.title}</h3>
+          ${p.authors ? `<p class="soft" style="margin-top:6px;">${p.authors}</p>` : ''}
+          <div class="pub-meta">
+            <span class="tag">${p.venue}</span>
+            <span class="tag">${p.year}</span>
+          </div>
+        </div>
+        <div class="pub-actions">
+          ${p.doi ? `<a class="btn btn-ghost btn-sm" href="${p.doi}" target="_blank" rel="noopener">DOI</a>` : ''}
+          <button class="btn btn-ghost btn-sm cite-btn">Cite</button>
+          ${p.authors ? '<button class="btn btn-ghost btn-sm bibtex-btn">BibTeX</button>' : ''}
+        </div>
+      </div>`).join('')}
+    `).join('');
+    initScrollReveal(resultsEl);
+
+    resultsEl.querySelectorAll('.pub-card').forEach(card => {
+      const p = filtered[+card.dataset.i];
+      const citeBtn = card.querySelector('.cite-btn');
+      const bibBtn = card.querySelector('.bibtex-btn');
+      citeBtn.addEventListener('click', () => {
+        const text = `${p.authors ? p.authors + ', ' : ''}"${p.title}," ${p.venue}, ${p.year}.`;
+        navigator.clipboard?.writeText(text);
+        flash(citeBtn);
+      });
+      if(bibBtn) bibBtn.addEventListener('click', () => {
+        const key = (p.authors.split(',')[0].split(' ').pop() || 'ref') + p.year;
+        const entryType = p.type === 'journal' ? 'article' : 'inproceedings';
+        const bibtex = `@${entryType}{${key},\n  title={${p.title}},\n  author={${p.authors}},\n  ${p.type === 'journal' ? 'journal' : 'booktitle'}={${p.venue}},\n  year={${p.year}}${p.doi ? ',\n  doi={' + p.doi.replace('https://doi.org/','') + '}' : ''}\n}`;
+        navigator.clipboard?.writeText(bibtex);
+        flash(bibBtn);
+      });
+    });
+  }
+
+  searchEl.addEventListener('input', render);
+  typeEl.addEventListener('change', render);
+  yearEl.addEventListener('change', render);
+  render();
+});
+</script>
+</body>
+</html>

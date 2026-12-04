@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INet Lab — Intelligent Computer Networks Research Group</title>
+<meta name="description" content="INet Lab designs intelligent, reliable communication for IoT and IoV environments — from edge-deployable machine learning to network digital twins.">
+<meta name="theme-color" content="#040917">
+<link rel="icon" href="assets/images/inet-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+
+<div id="loading-screen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="loader-mark">INet</div></div>
+<div id="app-header"></div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas data-globe aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <span class="hero-tag" data-reveal><span class="dot"></span> INet Lab — Intelligent Computer Networks Research Group</span>
+    <h1 data-split>Networks that sense, reason, and <em>optimize themselves.</em></h1>
+    <p class="lead" data-reveal style="--d:450ms">We build intelligent, reliable communication for IoT and IoV environments — combining lightweight machine learning, compact language models, and semantic reasoning to keep networks healthy at the edge.</p>
+    <div class="hero-cta" data-reveal style="--d:600ms">
+      <a href="about.html" class="btn btn-primary">Learn about the lab <span class="arr">→</span></a>
+      <a href="contact.html" class="btn btn-outline">Join the group</a>
+    </div>
+    <div class="hero-focus" data-reveal style="--d:750ms">
+      <div><b data-count="4">4</b><span>Research focus areas</span></div>
+      <div><b data-count="3">3</b><span>Active research projects</span></div>
+      <div><b data-pubcount data-count="18">18</b><span>Publications</span></div>
+      <div><b>IoT · IoV</b><span>Core deployment domains</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><span class="stick"></span></div>
+</section>
+
+<!-- ================= VENUES MARQUEE ================= -->
+<div class="marquee" aria-label="Venues where the group has published">
+  <div class="marquee-track">
+    <span>IEEE Access</span><span>NILES 2026</span><span>JAC-ECC 2026</span><span>IFIP-IoT 2026</span><span>ACS/IEEE AICCSA 2026</span><span>IEEE Open Journal of Vehicular Technology</span><span>Advanced Intelligent Systems</span><span>IWCMC 2025</span><span>IEEE Smart Mobility</span><span>International Journal of Sustainable Energy</span>
+  </div>
+</div>
+
+<!-- ================= ABOUT SNAPSHOT ================= -->
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Who we are</span>
+        <h2 class="h2" data-split>A research group built around one question: is this network healthy — and can it adapt?</h2>
+        <p class="lead mt-md" data-reveal>The Research Group has been established to foster the development of promising research ideas and deliver innovative, applicable research solutions. Our work centers on Internet of Things (IoT) and Internet of Vehicles (IoV) environments, with particular emphasis on assessing and maintaining the health and reliability of communication links across heterogeneous network infrastructures.</p>
+        <p class="lead mt-md" data-reveal style="--d:100ms">We address both centralized and decentralized system architectures — pursuing efficient, reliable, and intelligent communication delivery under dynamic, resource-constrained conditions.</p>
+        <a href="about.html" class="btn btn-ghost mt-md" data-reveal style="--d:200ms">Read the full mission <span class="arr">→</span></a>
+      </div>
+      <div data-reveal="right" class="graph-panel" style="height:380px;">
+        <canvas data-net data-link="120" aria-hidden="true"></canvas>
+        <span class="tag tag--warm live">● live sketch</span>
+        <p class="cap">Message passing across a network graph — the same principle behind our digital-twin research. Move your cursor over it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FRESH FROM THE LAB ================= -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Fresh from the lab</span>
+      <h2 class="h2" data-split>Newly accepted and recently published.</h2>
+      <p data-reveal>The latest papers from the group, across network digital twins, V2X perception, TinyML and IoT semantics.</p>
+    </div>
+    <div class="fresh" id="fresh-list"></div>
+    <div class="center mt-lg" data-reveal><a href="publications.html" class="btn btn-outline">See all <span data-pubcount>18</span> publications <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH FOCUS ================= -->
+<section class="section" id="research-areas">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Research focus</span>
+      <h2 class="h2" data-split>Four threads, one goal: intelligent networks that hold up in the real world.</h2>
+      <p data-reveal>Our interests span the full stack — from how a model reasons about a link, down to whether that model can run at the edge.</p>
+      <a href="about.html#research-directions" class="btn btn-outline mt-md" data-reveal>See all research directions <span class="arr">→</span></a>
+    </div>
+    <div class="grid grid-4" data-stagger>
+      <div class="card tilt card--line"><div class="card-icon">◈</div><h3>IoT &amp; IoV Architectures</h3><p>Centralized and decentralized system designs for Internet of Things and Internet of Vehicles environments.</p></div>
+      <div class="card tilt card--line"><div class="card-icon">◆</div><h3>ML for Computer Networks</h3><p>Applying machine learning to monitor, predict, and optimize communication link health.</p></div>
+      <div class="card tilt card--line"><div class="card-icon">✦</div><h3>LLMs &amp; Semantic Reasoning</h3><p>Using large language models to generate human-like reasoning over network state and behavior.</p></div>
+      <div class="card tilt card--line"><div class="card-icon">◇</div><h3>Edge-Constrained Deployment</h3><p>tinyML and tinyLLM techniques designed to run within real IoT hardware constraints.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PROJECT ================= -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Featured research track</span>
+      <h2 class="h2" data-split>Network digital twins for safe, autonomous IoT optimization.</h2>
+    </div>
+    <div class="card feature" data-reveal="zoom">
+      <div>
+        <div class="tag-row" style="margin-top:0"><span class="status status--active">Active</span><span class="tag">Digital Twins</span><span class="tag">IoT Networks</span></div>
+        <h3 class="h3" style="margin-top:18px;">Digital Twin–Driven Safe Exploration for Autonomous IoT Network Optimization</h3>
+        <p>Our flagship track studies how a network digital twin can be used to explore and optimize IoT networks safely, before any decision reaches the live network.</p>
+        <a href="projects.html" class="btn btn-primary mt-md">See all research tracks <span class="arr">→</span></a>
+      </div>
+      <div class="model-list">
+        <p class="cap">Track at a glance</p>
+        <ul>
+          <li><span>Started</span><span>August 2026</span></li>
+          <li><span>Accepted papers so far</span><span class="star">2</span></li>
+          <li><span>Third paper</span><span>On the way</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM PREVIEW ================= -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The people</span>
+      <h2 class="h2" data-split>A small group, deliberately built around mentorship.</h2>
+      <p data-reveal>Faculty leadership, research assistants, and graduate researchers working across IoT intelligence and network digital twins.</p>
+    </div>
+    <div class="grid grid-3" data-stagger>
+      <div class="card tilt"><div class="person">
+        <div class="avatar"><img src="assets/images/bassem-mokhtar.jpg" alt="Dr. Bassem Mokhtar" loading="lazy"></div>
+        <div><span class="tag tag--hot">Founder &amp; Head</span><h3 style="margin-top:12px;">Dr. Bassem Mokhtar</h3>
+        <p>Assistant Professor of Computer Engineering. Founded and heads INet Lab, setting strategic research direction and leading funded projects.</p></div>
+      </div></div>
+      <div class="card tilt"><div class="person">
+        <div class="avatar"><span class="initials">BT</span></div>
+        <div><span class="tag">Digital Twin Track Lead</span><h3 style="margin-top:12px;">Eng. Basmala Taha</h3>
+        <p>B.Sc. Computer Science, E‑JUST. Leads the Digital Twin research track and coordinates all research tracks day-to-day.</p></div>
+      </div></div>
+      <div class="card tilt"><div class="person">
+        <div class="avatar"><img src="assets/images/aya-ahmed.jpg" alt="Eng. Aya Ahmed" loading="lazy" style="object-position:50% 20%"></div>
+        <div><span class="tag">Research Assistant</span><h3 style="margin-top:12px;">Eng. Aya Ahmed</h3>
+        <p>Supports research design, methodology development, technical writing, and system architecture formulation.</p></div>
+      </div></div>
+    </div>
+    <div class="center mt-lg" data-reveal><a href="members.html" class="btn btn-ghost">Meet the full team <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta" data-reveal="zoom">
+      <canvas data-net data-link="130" aria-hidden="true"></canvas>
+      <span class="eyebrow">Join us</span>
+      <h2 class="h2">Motivated about IoT, IoV, or intelligent networking? We're always looking for curious researchers.</h2>
+      <p>Opportunities may be open for undergraduate researchers, M.Sc./Ph.D. candidates, and research collaborators — depending on availability and funding.</p>
+      <a href="contact.html" class="btn btn-primary mt-md">Get in touch <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/data/publications.js"></script>
+<script src="js/components/layout.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('layout:ready', function(){
+  // Newest papers first: anything marked fresh, then the next most recent, four in total.
+  const list = (window.PUBLICATIONS || []).slice(0, 4);
+  const el = document.getElementById('fresh-list');
+  if(!el) return;
+  el.innerHTML = list.map((p, i) => `
+    <a class="card fresh-item card--line" href="publications.html" data-reveal style="--d:${i*90}ms">
+      <span class="idx">${String(i+1).padStart(2,'0')}</span>
+      <div>
+        <h3>${p.title}</h3>
+        <div class="meta">
+          ${p.fresh ? '<span class="tag tag--hot">Newly accepted</span>' : ''}
+          <span class="tag">${p.venue}</span>
+          ${p.track ? `<span class="tag tag--warm">${p.track} track</span>` : ''}
+        </div>
+      </div>
+      <span class="btn btn-ghost btn-sm">${p.type === 'journal' ? 'Journal' : 'Conference'} · ${p.year}</span>
+    </a>`).join('');
+  initScrollReveal(el);
+});
+</script>
+</body>
+</html>

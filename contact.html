@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — INet Lab</title>
+<meta name="description" content="Contact the Intelligent Computer Networks Research Group — for research collaboration, joining the group, or general questions.">
+<meta name="theme-color" content="#040917">
+<link rel="icon" href="assets/images/inet-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="contact">
+
+<div id="loading-screen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="loader-mark">INet</div></div>
+<div id="app-header"></div>
+
+<main>
+<section class="page-hero">
+  <canvas data-net aria-hidden="true"></canvas>
+  <div class="container page-hero-inner">
+    <div class="crumbs"><a href="index.html">Home</a> / <span>Contact</span></div>
+    <span class="eyebrow">Get in touch</span>
+    <h1 data-split>Let's explore the future of intelligent communication systems — <span class="grad">together.</span></h1>
+    <p data-reveal style="--d:400ms">Interested in our research, exploring collaboration, or thinking about joining as a researcher? We'd be happy to connect.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split" style="align-items:start;">
+      <div class="card" data-reveal="left" style="padding:clamp(24px,4vw,44px);">
+        <span class="eyebrow">Send a message</span>
+        <h2 class="h2" style="font-size:clamp(1.6rem,2.8vw,2.2rem);">Tell us what you're working on.</h2>
+        <form id="contact-form" style="margin-top:28px;">
+          <div class="form-field">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" required placeholder="Your full name" autocomplete="name" data-fs-field>
+            <span data-fs-error="name" class="field-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
+            <span data-fs-error="email" class="field-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="cf-reason">I'm reaching out about</label>
+            <select id="cf-reason" name="reason" data-fs-field>
+              <option>Research collaboration</option>
+              <option>Joining as a student / researcher</option>
+              <option>General question</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" required placeholder="Share your background, research interests, or question. If you are applying, include a link to your CV." data-fs-field></textarea>
+            <span data-fs-error="message" class="field-error"></span>
+          </div>
+          <p class="form-note"><b>Applying to join?</b> Add a link to your CV (Google Drive, LinkedIn or a personal page) in your message.</p>
+          <button type="submit" class="btn btn-primary" data-fs-submit-btn>Send message <span class="arr">→</span></button>
+          <div data-fs-error class="form-status form-status--error"></div>
+          <div data-fs-success class="form-status form-status--success">Thanks — your message has been sent. We'll get back to you soon.</div>
+        </form>
+      </div>
+
+      <div data-reveal="right">
+        <span class="eyebrow">Reach us directly</span>
+        <div class="contact-row">
+          <div class="card-icon">✉</div>
+          <div>
+            <h3>Dr. Bassem Mokhtar</h3>
+            <p>Founder &amp; Head of Lab.</p>
+            <a href="mailto:bassem.mokhtar@uaeu.ac.ae">bassem.mokhtar@uaeu.ac.ae</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="card-icon">◈</div>
+          <div>
+            <h3>For students &amp; researchers</h3>
+            <p>Undergraduate researchers, M.Sc./Ph.D. candidates, and research assistants — opportunities depend on availability and funding.</p>
+          </div>
+        </div>
+
+        <div class="graph-panel mt-lg" style="height:260px;">
+          <canvas data-net data-nodes="26" data-link="110" aria-hidden="true"></canvas>
+          <p class="cap">Send a signal — it gets routed to the right person in the group.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/components/layout.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script>
+window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+formspree('initForm', { formElement: '#contact-form', formId: 'xojokbae' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>

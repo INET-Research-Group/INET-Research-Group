@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team — INet Lab</title>
+<meta name="description" content="Meet the faculty, researchers, and collaborators of the Intelligent Computer Networks Research Group.">
+<meta name="theme-color" content="#040917">
+<link rel="icon" href="assets/images/inet-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="members">
+
+<div id="loading-screen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><div class="loader-mark">INet</div></div>
+<div id="app-header"></div>
+
+<main>
+<section class="page-hero">
+  <canvas data-net aria-hidden="true"></canvas>
+  <div class="container page-hero-inner">
+    <div class="crumbs"><a href="index.html">Home</a> / <span>Team</span></div>
+    <span class="eyebrow">The people behind the research</span>
+    <h1 data-split>Faculty, researchers, and collaborators working across IoT and <span class="grad">AI-driven networking.</span></h1>
+    <p data-reveal style="--d:400ms">The structure below reflects roles, responsibilities, and academic progression — aligned with practices from leading research groups.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="filter-bar" role="group" aria-label="Filter team by group" data-reveal>
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="leadership" aria-pressed="false">Leadership</button>
+      <button class="filter-btn" data-filter="leads" aria-pressed="false">Track Leads</button>
+      <button class="filter-btn" data-filter="postdoc" aria-pressed="false">Postdoctoral Researchers</button>
+      <button class="filter-btn" data-filter="assistants" aria-pressed="false">Research Assistants</button>
+      <button class="filter-btn" data-filter="collab" aria-pressed="false">Collaborators</button>
+    </div>
+
+    <!-- Leadership -->
+    <div class="member-row" data-group="leadership">
+      <span class="eyebrow">Founder &amp; Head of Lab</span>
+      <div class="grid" data-stagger>
+        <div class="card tilt director"><div class="person person--lead">
+          <div class="avatar"><img src="assets/images/bassem-mokhtar.jpg" alt="Dr. Bassem Mokhtar"></div>
+          <div>
+            <span class="tag tag--hot">Founder &amp; Head</span>
+            <h3 style="margin-top:12px;">Dr. Bassem Mokhtar</h3>
+            <div class="role">Assistant Professor of Computer Engineering</div>
+            <p class="bio-clamp">Bassem Mokhtar has been an Assistant Professor of Computer Engineering at the College of Information Technology, United Arab Emirates University, Al Ain, UAE, since January 2023. He received his Ph.D. in Computer Engineering from Virginia Tech, USA, in 2014, and his B.Sc. and M.Sc. in Electrical Engineering from Alexandria University, Egypt, in 2004 and 2008. He is a senior member of IEEE. His research interests include embedding intelligence in networking operations, autonomic resilient networking, network semantics reasoning, and machine learning applications in computer networks. He has served as PI, Co-PI, and researcher on funded multidisciplinary projects spanning the Internet of Things, Internet of Vehicles, Software Defined Networking, sensor networks, nanotechnology, and flexible electronics, and reviews for venues including the IEEE Internet of Things Journal, IEEE Vehicular Technology Magazine, and the Elsevier Journal of Network and Computer Applications.</p>
+            <button class="btn btn-ghost btn-sm bio-toggle mt-md" aria-expanded="false">Read full bio</button>
+            <div class="meta"><a href="mailto:bassem.mokhtar@uaeu.ac.ae">bassem.mokhtar@uaeu.ac.ae</a></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Track leads -->
+    <div class="member-row" data-group="leads">
+      <span class="eyebrow">Track leads</span>
+      <div class="grid grid-3" data-stagger>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><span class="initials">BT</span></div>
+          <div>
+            <span class="tag">Track Lead</span>
+            <h3 style="margin-top:12px;">Eng. Basmala Taha</h3>
+            <div class="role">Digital Twin Track Lead &amp; Lab Coordinator</div>
+            <p>B.Sc. in Computer Science, Egypt-Japan University of Science and Technology (E-JUST), 2022–2026. Joined INet Lab in July 2026 to lead the <em>Digital Twin Safe Exploration and Optimization</em> research track, and coordinates all research tracks day-to-day.</p>
+          </div>
+          <div class="meta">
+            <a href="mailto:basmala.taha@ejust.edu.eg">basmala.taha@ejust.edu.eg</a>
+            <a href="projects.html">View research tracks ↗</a>
+          </div>
+        </div></div>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><span class="initials">HN</span></div>
+          <div>
+            <span class="tag">Track Lead</span>
+            <h3 style="margin-top:12px;">Eng. Hana Nabhan</h3>
+            <div class="role">Quantization &amp; Distribution Shift Track Lead</div>
+            <p>Leads the Quantization &amp; Distribution Shift research track.</p>
+          </div>
+          <div class="meta"><a href="projects.html">View research tracks ↗</a></div>
+        </div></div>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><span class="initials">HM</span></div>
+          <div>
+            <span class="tag">Track Lead</span>
+            <h3 style="margin-top:12px;">Eng. Habiba Mostafa</h3>
+            <div class="role">IoT Security Track Lead</div>
+            <p>Leads the IoT Security research track.</p>
+          </div>
+          <div class="meta"><a href="projects.html">View research tracks ↗</a></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Postdoctoral Researchers -->
+    <div class="member-row" data-group="postdoc">
+      <span class="eyebrow">Postdoctoral researchers</span>
+      <div class="grid grid-3" data-stagger>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><span class="initials">AI</span></div>
+          <div><h3>Dr. Asmaa Ibrahim</h3><div class="role">Postdoctoral Researcher</div><p>College of Information Technology, UAE University.</p></div>
+          <div class="meta"><a href="mailto:asmaa.ibrahim@uaeu.ac.ae">asmaa.ibrahim@uaeu.ac.ae</a></div>
+        </div></div>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><span class="initials">GA</span></div>
+          <div><h3>Dr. Ghada Afifi</h3><div class="role">Postdoctoral Researcher</div><p>College of Information Technology, UAE University.</p></div>
+          <div class="meta"><a href="mailto:ghadasameh@uaeu.ac.ae">ghadasameh@uaeu.ac.ae</a></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Research Assistants -->
+    <div class="member-row" data-group="assistants">
+      <span class="eyebrow">Research assistants</span>
+      <div class="grid grid-3" data-stagger>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><span class="initials">AW</span></div>
+          <div><h3>Eng. Abdelrhman Walid</h3><div class="role">Research Assistant</div><p>Faculty of Engineering, Helwan University, Egypt.</p></div>
+        </div></div>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><span class="initials">YI</span></div>
+          <div><h3>Eng. Yahia Ibrahim</h3><div class="role">Research Assistant</div><p>Faculty of Engineering, Alexandria University, Egypt.</p></div>
+        </div></div>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><img src="assets/images/aya-ahmed.jpg" alt="Eng. Aya Ahmed" loading="lazy" style="object-position:50% 20%"></div>
+          <div><h3>Eng. Aya Ahmed</h3><div class="role">Research Assistant</div><p>American University in Cairo, Egypt. Supports research design, methodology development, technical writing, and system architecture formulation.</p></div>
+          <div class="meta"><a href="mailto:ya72@aucegypt.edu">ya72@aucegypt.edu</a></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Collaborators -->
+    <div class="member-row" data-group="collab" style="margin-bottom:0">
+      <span class="eyebrow">Collaborators</span>
+      <div class="grid grid-3" data-stagger>
+        <div class="card tilt"><div class="person">
+          <div class="avatar"><img src="assets/images/rami-zewail.jpg" alt="Dr. Rami Zewail" loading="lazy" onerror="this.outerHTML='<span class=&quot;initials&quot;>RZ</span>'"></div>
+          <div><h3>Dr. Rami Zewail</h3><div class="role">Collaborator</div><p>Faculty of Engineering, Egypt-Japan University of Science and Technology (E-JUST), Egypt.</p></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<div id="app-footer"></div>
+
+<script src="js/components/layout.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('layout:ready', function(){
+  const btns = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('.member-row');
+  btns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      btns.forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
+      const f = btn.getAttribute('data-filter');
+      rows.forEach(r=>{
+        const show = (f==='all' || r.getAttribute('data-group')===f);
+        r.style.display = show ? '' : 'none';
+        if(show) r.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,.84,.3,1)'});
+      });
+    });
+  });
+
+  const bioBtn = document.querySelector('.bio-toggle');
+  if(bioBtn){
+    bioBtn.addEventListener('click', ()=>{
+      const bio = bioBtn.previousElementSibling;
+      const open = bio.classList.toggle('expanded');
+      bioBtn.textContent = open ? 'Show less' : 'Read full bio';
+      bioBtn.setAttribute('aria-expanded', open);
+    });
+  }
+});
+</script>
+</body>
+</html>
